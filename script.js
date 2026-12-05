@@ -886,7 +886,7 @@ function modeBar(p){
   if(!hasModes(p))return '';
   const mins=MODES.map(([m])=>readMin(repHtml(p,m)));
   return `<div class="wrap"><div class="modes" role="tablist" aria-label="${L('Mode de lecture','Reading mode')}"><span class="md-l">${L('Mode de lecture','Reading mode')}</span>
-  ${MODES.map(([m,n,s],i)=>`<button role="tab" data-mode="${m}" aria-selected="${m==MODE}"><b>${tx(n)}</b><span>≈ ${mins[i]} min · ${tx(s)}</span></button>`).join('')}</div></div>`;
+  ${MODES.map(([m,n,s],i)=>`<button role="tab" data-mode="${m}" aria-selected="${m==MODE}"><b>${tx(n)}</b><span>≈ ${mins[i]} min<i class="md-s"> · ${tx(s)}</i></span></button>`).join('')}</div></div>`;
 }
 function repHtml(p,m){
   if(!hasModes(p)||m==3)return body3(p);
@@ -930,9 +930,8 @@ function piedA(){
     <p class="big">Avec mon binôme Lucas Beaudouin, j'ai conçu un <b>pied prothétique pour un enfant de 27 kg</b>, monobloc et imprimé en 3D en PLA. Une première version a été testée jusqu'à la rupture ; ses résultats ont servi à concevoir une deuxième version, plus solide.</p>
     ${kpiH(PIED_KPI)}</section>
   <section id="s-a-besoin"><h2><span>2</span>Le besoin</h2>
-    <figure class="fg flt"><div class="ill" id="ctxill"></div><figcaption>Une même conception, ré-imprimée à chaque étape de la croissance (illustration).</figcaption></figure>
-    <p>Un enfant amputé change de prothèse tous les 6 à 12 mois. Un pied imprimé en 3D, bon marché et rapide à refaire, pourrait suivre sa croissance.</p>
-    <p>Il doit <b>fléchir comme un pied naturel</b> (23 mm sous le poids de l'enfant, 270 N) et <b>résister à quatre fois ce poids</b> (1080 N).</p></section>
+    <p>Un enfant amputé change de prothèse tous les 6 à 12 mois. Un pied imprimé en 3D, bon marché et rapide à refaire, pourrait suivre sa croissance. Il doit <b>fléchir comme un pied naturel</b> (23 mm sous le poids de l'enfant, 270 N) et <b>résister à quatre fois ce poids</b> (1080 N).</p>
+    ${growStrip()}</section>
   <section id="s-a-v1"><h2><span>3</span>La V1 : l'essai qui a tout appris</h2>
     <p>Dimensionnée par la RdM puis simulée sous CATIA, la V1 a été imprimée et testée. Elle se déroule bien comme un pied pendant la marche, mais elle est trop souple et <b>casse à 316 N</b>, exactement à l'endroit prévu par le calcul.</p>
     <div class="chart" id="chart" role="img" aria-label="Courbe force-déplacement de l'essai de la V1"></div>
@@ -963,12 +962,11 @@ function piedE(){
     <ol class="phases">${PIED_PH.map(([a,b,c,d])=>`<li class="${d?"done":""}"><div><b>${a}</b><span>${b}</span></div><span class="when">${c}${d?"":" · à venir"}</span></li>`).join('')}</ol></section>
   <section id="s-v1"><h2><span>4</span>Conception de la V1</h2>
     <p>Le pied est d'abord modélisé comme une <b>poutre courbe encastrée</b> à la cheville, chargée à la pointe. Le calcul donne une épaisseur de 20,7 mm pour obtenir 23 mm de flèche, et 72,3 MPa sous 1080 N, sous la limite admissible.</p>
-    <figure class="fg"><div class="ill" id="rdm"></div><figcaption>Le modèle RdM : poutre courbe chargée à 20° à la pointe. Déformée animée (cliquer pour rejouer).</figcaption></figure>
     <p>La CAO reprend ce modèle en profil en C. La simulation sous 3DEXPERIENCE donne 23 mm de flèche sous 270 N et 85,6 MPa de Von Mises sous 1080 N, dans l'arc.</p>
-    ${fig('img/v1-mises.jpg','Simulation V1 : contrainte de Von Mises sous 1080 N, maximum dans l\'arc','wide')}</section>
+    <div class="fig2"><figure class="fg"><div class="ill" id="rdm"></div><figcaption>Le modèle RdM : poutre courbe chargée à la pointe (cliquer pour rejouer).</figcaption></figure>${fig('img/v1-mises.jpg','Simulation V1 : Von Mises sous 1080 N, maximum dans l\'arc')}</div></section>
   <section id="s-essais"><h2><span>5</span>Essais de la V1</h2>
-    <p><b>Marche :</b> chargé sous 30 kg et déroulé sur une plateforme de force, le pied passe de −6° à +9° et restitue environ 83 % de l'énergie, comme un pied prothétique.</p>
-    <figure class="fg"><video src="vid/rollover-v1.mp4" controls muted playsinline preload="metadata" poster="img/rollover-poster.jpg" autoplay loop></video><figcaption>Essai roll-over de la V1 : déroulé talon → pointe sous 30 kg</figcaption></figure>
+    <div class="duo"><figure class="fg"><video src="vid/rollover-v1.mp4" controls muted playsinline preload="metadata" poster="img/rollover-poster.jpg" autoplay loop></video><figcaption>Essai roll-over : déroulé talon → pointe sous 30 kg</figcaption></figure>
+    <div><p><b>Marche :</b> chargé sous 30 kg et déroulé sur une plateforme de force, le pied se comporte comme un pied prothétique.</p><div class="kpi k2"><div><b>−6° → +9°</b><span>de la plantiflexion à la dorsiflexion</span></div><div><b>83 %</b><span>de l'énergie restituée</span></div></div></div></div>
     <p><b>Flexion :</b> sur une machine Instron, la V1 se révèle environ 40 % trop souple et casse à 316 N au lieu de 1080 N.</p>
     <div class="chart" id="chart" role="img" aria-label="Courbe force-déplacement de l'essai de la V1"></div>
     <figcaption>Essai de la V1 : force en fonction du déplacement (données brutes). Rupture à 316 N.</figcaption>
@@ -1006,7 +1004,14 @@ function illuMode(p,m){
   const A=ILLU_A[p.illu],k=sec('s-resume')?.querySelector('.kpi'),v=sec('s-conception');
   return `${note}<section id="s-a-bref"><h2><span>1</span>En bref</h2><p class="big">${A.i}</p>${A.kpi&&k?k.outerHTML:''}</section>
     ${num(v,2,A.t)}
-    <section id="s-a-retenir" style="border:0"><h2><span>3</span>À retenir</h2><ul class="lst">${A.pts.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
+    <section id="s-a-retenir" style="border:0"><h2><span>3</span>À retenir</h2><div class="m5">${A.pts.map((x,i)=>{const [k,v]=x.split(' :</b> ');return `<div class="rv" style="transition-delay:${i*.08}s"><b>${k.replace('<b>','')}</b><span>${v}</span></div>`}).join('')}</div></section>`;
+}
+
+/* bande de croissance horizontale (aperçu du pied) */
+function growStrip(){
+  const S=[[.62,"aujourd'hui"],[.8,"6 à 12 mois plus tard"],[1,"puis encore 6 à 12 mois"]];let x=0,g='';
+  S.forEach(([k,t],i)=>{const w=220*k;g+=`<g class="gs rv" style="transition-delay:${i*.25}s"><g transform="translate(${x} ${118-118*k}) scale(${k})"><path class="gs-p" d="${pth(PROF.v1)}"/></g><text class="gs-t" x="${x+w/2}" y="140" text-anchor="middle">${t}</text></g>`;x+=w+26;if(i<2)g+=`<path class="gs-a rv" style="transition-delay:${i*.25+.12}s" d="M${x-20} 70h12m-4-4l4 4-4 4"/>`});
+  return `<figure class="fg gstrip"><svg viewBox="-4 -4 ${x-18} 152" role="img" aria-label="Le même pied ré-imprimé à chaque étape de la croissance">${g}</svg><figcaption>Une même conception, ré-imprimée en quelques heures à chaque étape de la croissance (illustration).</figcaption></figure>`;
 }
 
 /* ---------- routage ---------- */
