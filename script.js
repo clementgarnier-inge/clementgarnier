@@ -12,7 +12,7 @@ const L=(fr,en)=>LANG=='en'?en:fr;
    Les textes s'écrivent ["français","english"] ; une chaîne seule vaut pour les deux langues. */
 const ORG={
  ensam:{type:"ecole",ordre:1,nom:"Arts et Métiers",court:"ENSAM",logo:"img/logo-ensam.png",lieu:["Campus de Paris (75)","Paris campus, France"],per:"2026 → 2029",a:2026.67,b:2029.6,
-   dip:["Programme Grande École en apprentissage, ingénieur généraliste. Alternance chez LORRY (groupe Demathieu Bard) à Marly, en rythme école / entreprise sur 3 ans","Grande École programme (apprenticeship), general engineering degree. Work-study at LORRY (Demathieu Bard group) in Marly, alternating school and company over 3 years"],
+   dip:["Programme Grande École en apprentissage, ingénieur généraliste","Grande École programme (apprenticeship), general engineering degree"],x3:{k:["Alternance","Work-study"],v:["LORRY, Marly (57)","LORRY, Marly"]},
    desc:["Cycle ingénieur généraliste en alternance : trois ans entre le campus de Paris et l'entreprise, avec un projet d'école par semestre.","General engineering degree on a work-study basis: three years split between the Paris campus and the company, with one school project per semester."],
    appris:[["Conception mécanique et CAO (CATIA V6)","Mechanical design and CAD (CATIA V6)"],["Résistance des matériaux, éléments finis","Strength of materials, finite elements"],["Choix des matériaux et des procédés","Material and process selection"],["Essais, métrologie, analyse de données","Testing, metrology, data analysis"]],
    c:"var(--ensam)",t:"var(--ensam-t)",c2:"var(--gold)",disp:'"Zilla Slab",Georgia,serif',anim:"gears",charte:1},
