@@ -11,12 +11,12 @@ const L=(fr,en)=>LANG=='en'?en:fr;
    Pour ajouter une école ou une entreprise : une entrée dans ORG (type "ecole" ou "entreprise").
    Les textes s'écrivent ["français","english"] ; une chaîne seule vaut pour les deux langues. */
 const ORG={
- ensam:{type:"ecole",ordre:1,nom:"Arts et Métiers",court:"ENSAM",lieu:["Campus de Paris (75)","Paris campus, France"],per:"2026 → 2029",a:2026.67,b:2029.6,
+ ensam:{type:"ecole",ordre:1,nom:"Arts et Métiers",court:"ENSAM",logo:"img/logo-ensam.png",lieu:["Campus de Paris (75)","Paris campus, France"],per:"2026 → 2029",a:2026.67,b:2029.6,
    dip:["Programme Grande École en apprentissage, ingénieur généraliste","Grande École programme (apprenticeship), general engineering degree"],
    desc:["Cycle ingénieur généraliste en alternance : trois ans entre le campus de Paris et l'entreprise, avec un projet d'école par semestre.","General engineering degree on a work-study basis: three years split between the Paris campus and the company, with one school project per semester."],
    appris:[["Conception mécanique et CAO (CATIA V6)","Mechanical design and CAD (CATIA V6)"],["Résistance des matériaux, éléments finis","Strength of materials, finite elements"],["Choix des matériaux et des procédés","Material and process selection"],["Essais, métrologie, analyse de données","Testing, metrology, data analysis"]],
    c:"var(--ensam)",t:"var(--ensam-t)",c2:"var(--gold)",disp:'"Zilla Slab",Georgia,serif',anim:"gears",charte:1},
- ats:{type:"ecole",ordre:2,nom:"CPGE ATS",court:"Prépa ATS",lieu:["Lycée Félix Le Dantec, Lannion (22)","Lycée Félix Le Dantec, Lannion, France"],per:"2025 → 2026",a:2025.67,b:2026.5,
+ ats:{type:"ecole",ordre:2,nom:"CPGE ATS",court:"Prépa ATS",logo:"img/logo-fld.png",lieu:["Lycée Félix Le Dantec, Lannion (22)","Lycée Félix Le Dantec, Lannion, France"],per:"2025 → 2026",a:2025.67,b:2026.5,
    dip:["Classe préparatoire Adaptation Technicien Supérieur","Preparatory class for engineering schools (ATS track)"],
    desc:["Une année intensive pour passer d'un parcours technique (BUT) aux concours des écoles d'ingénieurs.","One intensive year to move from a technical degree (BUT) to the engineering school entrance exams."],
    appris:[["Mathématiques","Mathematics"],["Génie mécanique","Mechanical engineering"],["Génie électrique","Electrical engineering"],["Physique","Physics"],["Anglais","English"]],
@@ -30,7 +30,7 @@ const ORG={
    dip:["Apprenti ingénieur, génie climatique (CVC)","Engineering apprentice, HVAC"],
    desc:["Entreprise de génie climatique, aujourd'hui dans le groupe Demathieu Bard, où j'effectue mon apprentissage pendant mes trois années aux Arts et Métiers.","HVAC company, now part of the Demathieu Bard group, where I do my apprenticeship during my three years at Arts et Métiers."],
    appris:[],c:"var(--lorry)",t:"var(--lorry-t)",c2:"light-dark(#041A3E,#FFB27A)",disp:'"Space Grotesk",sans-serif',anim:"duct",charte:1},
- lactalis:{type:"entreprise",ordre:2,nom:"Lactalis",court:"Lactalis",lieu:["Retiers (35) et Laval (53)","Retiers and Laval, France"],per:"2024 → 2026",a:2024,b:2026.67,
+ lactalis:{type:"entreprise",ordre:2,nom:"Lactalis",court:"Lactalis",logo:"img/logo-lactalis.png",lieu:["Retiers (35) et Laval (53)","Retiers and Laval, France"],per:"2024 → 2026",a:2024,b:2026.67,
    dip:["Stage, intérims et alternance en production et en laboratoire","Internship, temporary contracts and work-study in production and lab"],
    desc:["Groupe laitier où j'ai fait mes premières armes : laboratoire et métrologie à Laval, puis production et amélioration continue à Retiers.","Dairy group where I started out: lab work and metrology in Laval, then production and continuous improvement in Retiers."],
    appris:[["Qualification d'installation et analyse fonctionnelle","Plant qualification and functional analysis"],["Amélioration continue, analyse des pertes","Continuous improvement, loss analysis"],["Hygiène, sécurité et traçabilité","Hygiene, safety and traceability"],["Contrôles qualité et métrologie","Quality control and metrology"]],
