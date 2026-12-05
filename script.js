@@ -48,9 +48,9 @@ const P=[
  {id:"ensam-5",org:"ensam",titre:["Projet ENSAM n°5","ENSAM project 5"],per:["3e année, S9","Year 3, semester 9"],d:2028.75,st:"avenir",av:0,res:["Projet du premier semestre de 3e année.","First-semester project, year 3."],tags:[["À définir","To be defined"]]},
  {id:"ensam-6",org:"ensam",titre:["Projet ENSAM n°6","ENSAM project 6"],per:["3e année, S10","Year 3, semester 10"],d:2029.25,st:"avenir",av:0,res:["Projet de fin d'études.","Final-year project."],tags:[["À définir","To be defined"]]},
  {id:"lorry-1",org:"lorry",titre:["Missions d'apprenti ingénieur","Apprentice engineer assignments"],per:["2026 → 2029","2026 → 2029"],site:["LORRY, Marly (57)","LORRY, Marly, France"],d:2026.9,st:"encours",av:8,res:["Apprenti ingénieur en génie climatique : missions, chantiers et études à détailler au fil de l'apprentissage.","HVAC engineering apprentice: assignments, sites and studies to be detailed as the apprenticeship goes on."],tags:["CVC / HVAC",["Entreprise","Company"]]},
- {id:"lact-qualif",org:"lactalis",une:1,titre:["Qualification d'une nouvelle installation industrielle","Qualifying a new industrial line"],per:["Alternance · technicien de production · 2025 → 2026","Work-study · production technician · 2025 → 2026"],site:["Lactalis Retiers (35), service production","Lactalis Retiers, France, production department"],d:2026.4,st:"fini",av:100,
+ {id:"lact-qualif",illu:"qualif",org:"lactalis",une:1,titre:["Qualification d'une nouvelle installation industrielle","Qualifying a new industrial line"],per:["Alternance · technicien de production · 2025 → 2026","Work-study · production technician · 2025 → 2026"],site:["Lactalis Retiers (35), service production","Lactalis Retiers, France, production department"],d:2026.4,st:"fini",av:100,
   res:["Mise en service d'une nouvelle installation : vérification de sa conformité à l'analyse fonctionnelle établie et contrôle du respect des normes d'hygiène et de sécurité.","Commissioning a new line: checking it against the functional analysis and verifying hygiene and safety compliance."],tags:[["Qualification","Qualification"],["Analyse fonctionnelle","Functional analysis"],["Hygiène et sécurité","Hygiene & safety"]]},
- {id:"lact-pertes",org:"lactalis",titre:["Réduction des pertes de production","Reducing production losses"],per:["Alternance · 2025 → 2026","Work-study · 2025 → 2026"],site:["Lactalis Retiers (35), service production","Lactalis Retiers, France, production department"],d:2026.3,st:"fini",av:100,
+ {id:"lact-pertes",illu:"pertes",org:"lactalis",titre:["Réduction des pertes de production","Reducing production losses"],per:["Alternance · 2025 → 2026","Work-study · 2025 → 2026"],site:["Lactalis Retiers (35), service production","Lactalis Retiers, France, production department"],d:2026.3,st:"fini",av:100,
   res:["Analyse des pertes de production dans une démarche d'amélioration continue : 5 % de déchets en moins sur le service.","Production loss analysis as part of continuous improvement: 5 % less waste in the department."],tags:[["Amélioration continue","Continuous improvement"],"Excel"]},
  {id:"lact-digit",org:"lactalis",titre:["Digitalisation de la traçabilité","Digitising traceability records"],per:["Alternance · 2025 → 2026","Work-study · 2025 → 2026"],site:["Lactalis Retiers (35), service production","Lactalis Retiers, France, production department"],d:2026.2,st:"fini",av:100,
   res:["Passage des documents de traçabilité de production au numérique, pour exploiter plus facilement les données de production.","Moving production traceability records to digital, to make production data easier to use."],tags:[["Digitalisation","Digitisation"],"Excel VBA"]},
@@ -58,7 +58,7 @@ const P=[
   res:["Conduite d'installation et participation à la maintenance préventive pendant l'été.","Line operation and preventive maintenance over the summer."],tags:[["Maintenance","Maintenance"],["Production","Production"]]},
  {id:"lact-labo",org:"lactalis",titre:["Contrôles qualité et microbiologie","Quality control and microbiology"],per:["Intérim · laborantin · juil.–août 2024","Temporary contract · lab technician · Jul.–Aug. 2024"],site:["Lactalis Laval (53), laboratoire","Lactalis Laval, France, laboratory"],d:2024.55,st:"fini",av:100,
   res:["Contrôles qualité sur la production en cours et analyses microbiologiques.","Quality checks on running production and microbiological analysis."],tags:[["Qualité","Quality"],["Microbiologie","Microbiology"]]},
- {id:"lact-metro",org:"lactalis",titre:["Contrôles métrologiques","Metrology checks"],per:["Stage · assistant technicien · janv.–mars 2024","Internship · lab assistant · Jan.–Mar. 2024"],site:["Lactalis Laval (53), laboratoire","Lactalis Laval, France, laboratory"],d:2024.1,st:"fini",av:100,
+ {id:"lact-metro",illu:"metro",org:"lactalis",titre:["Contrôles métrologiques","Metrology checks"],per:["Stage · assistant technicien · janv.–mars 2024","Internship · lab assistant · Jan.–Mar. 2024"],site:["Lactalis Laval (53), laboratoire","Lactalis Laval, France, laboratory"],d:2024.1,st:"fini",av:100,
   res:["Contrôles métrologiques des équipements et appui aux contrôles physico-chimiques sur la production.","Metrology checks on equipment and support for physico-chemical testing of production."],tags:[["Métrologie","Metrology"],["Physico-chimie","Physical chemistry"]]}
 ];
 const STL={fini:["Terminé","Completed"],encours:["En cours","In progress"],avenir:["À venir","Upcoming"]};
@@ -645,7 +645,7 @@ function projet(p){
   <section class="band"><div class="wrap p-grid">
     <nav class="toc" aria-label="${tx(UI.sommaire)}"><h4>${tx(UI.sommaire)} <span class="toc-pc">0 %</span></h4><div class="toc-l"><i class="toc-bar"></i>${secs.map(([k,n])=>`<a href="#projet-${p.id}" data-sec="${k}">${n}</a>`).join('')}</div></nav>
     <div class="rep">
-      ${p.body?`${LANG=='en'?`<p class="note" lang="en">${tx(UI.enOnly)}</p>`:''}<p class="note">Première version du rapport, rédigée à partir des documents du projet au 5 décembre 2026. Les passages entre crochets restent à compléter ; l'essai de la V2 sera ajouté après le 7 décembre.</p>${rapportPied()}`:`<p class="note">${tx(UI.modele)}</p>${tplReport(p)}`}
+      ${p.body?`${LANG=='en'?`<p class="note" lang="en">${tx(UI.enOnly)}</p>`:''}<p class="note">Première version du rapport, rédigée à partir des documents du projet au 5 décembre 2026. Les passages entre crochets restent à compléter ; l'essai de la V2 sera ajouté après le 7 décembre.</p>${rapportPied()}`:p.illu?ILLU[p.illu][0](p):`<p class="note">${tx(UI.modele)}</p>${tplReport(p)}`}
       <div class="pn">${prev?`<a href="#projet-${prev.id}">‹ ${tx(prev.titre)}</a>`:"<span></span>"}${next?`<a href="#projet-${next.id}">${tx(next.titre)} ›</a>`:""}</div>
     </div></div></section></div>`;
 }
@@ -748,6 +748,140 @@ async function cad(acc,files){
   cadStop=()=>{run=false;cro.disconnect();ren.dispose()};
 }
 
+/* ---------- cas illustratifs (situations et données fictives) ---------- */
+const ILLU_NOTE=w=>`${LANG=='en'?`<p class="note" lang="en">${tx(UI.enOnly)}</p>`:''}<p class="note"><b>Cas illustratif.</b> ${w} et les chiffres présentés ici sont fictifs. Les documents réels appartiennent à l'entreprise et restent confidentiels : cette page montre seulement ma démarche.</p>`;
+const IH=(i,t)=>`<h2><span>${i}</span>${t}</h2>`;
+const fr1=v=>String(v).replace('.',',');
+const IDOC=`<section id="s-documents" style="border:0">${IH(7,"Documents")}<p class="ph">Les documents réels sont confidentiels et ne sont pas publiés. Je peux présenter ce travail de vive voix lors d'un entretien.</p></section>`;
+const IPH=l=>`<ol class="phases">${l.map(([a,b])=>`<li class="done"><div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ol>`;
+function tipAt(box,tip,html,px,py){tip.hidden=false;tip.innerHTML=html;const r=box.getBoundingClientRect();tip.style.left=Math.min(r.width-170,Math.max(0,px+12))+'px';tip.style.top=Math.max(0,py-54)+'px'}
+function goOnView(el){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){el.classList.add('go');o.disconnect()}},{threshold:.35}).observe(el)}
+
+/* --- 1. qualification d'un stockage de matière liquide --- */
+const QP=[
+ {n:1,x:90,y:62,t:"Instrumentation des cuves",c:"Sondes de niveau et de température de chaque cuve comparées à une mesure de référence.",ok:0,a:"Une sonde de niveau recalée, puis contrôlée à nouveau."},
+ {n:2,x:170,y:30,t:"Accès au sommet des cuves",c:"Garde-corps, échelles et plateformes vérifiés selon l'analyse de risques.",ok:0,a:"Protection complétée, puis vérifiée à nouveau."},
+ {n:3,x:330,y:200,t:"Transfert",c:"Débit de la pompe vers chaque atelier, sécurités de la pompe et arrêts d'urgence.",ok:1,a:"Conforme à l'analyse fonctionnelle."},
+ {n:4,x:450,y:200,t:"Distribution vers les ateliers",c:"Ouverture des vannes selon les séquences de l'automate et blocage des envois interdits.",ok:1,a:"Conforme : aucun envoi possible vers un atelier non autorisé."},
+ {n:5,x:560,y:240,t:"Conception hygiénique",c:"Tuyauteries vidangeables, pas de zone où le produit stagne, nettoyage en place efficace.",ok:0,a:"Une dérivation raccourcie pour supprimer une zone de stagnation."}];
+function illuQualif(p){
+  const pipe='M90 150 V200 H600 M170 150 V200 M250 150 V200 M450 200 V70 H600 M450 200 V135 H600 M560 200 V240';
+  return `${ILLU_NOTE("L'installation, les situations")}
+  <section id="s-resume">${IH(1,"Résumé")}
+    <p>Un site industriel vient d'installer un nouveau <b>stockage de matière liquide</b> : plusieurs cuves, une pompe de transfert et un jeu de vannes qui alimentent différents ateliers. J'ai rejoint le projet à la <b>mise en route</b>, aux côtés des automaticiens, pour vérifier que chaque fonction de l'installation était conforme avant de la confier définitivement à la production.</p>
+    <p>Je m'appuyais sur les documents internes de l'entreprise (analyse fonctionnelle, règles d'hygiène et de sécurité) pour justifier la conformité de chaque fonction, et je suivais les écarts jusqu'à leur correction.</p></section>
+  <section id="s-contexte">${IH(2,"Contexte et rôle")}
+    <p>L'installation était conçue et montée quand je suis arrivé : mon travail commençait à sa mise en route. Il fallait prouver, fonction par fonction, qu'elle faisait ce qui était prévu.</p>
+    <ul class="lst"><li><b>Fonction :</b> stocker le produit dans de bonnes conditions et le livrer aux bons ateliers, au bon moment.</li><li><b>Hygiène :</b> aucune zone où le produit stagne, nettoyage efficace de tout le circuit.</li><li><b>Sécurité :</b> protection des personnes autour des cuves, des pompes et des vannes.</li></ul></section>
+  <section id="s-fil">${IH(3,"Démarche")}
+    ${IPH([["Prise en main","Lecture des documents internes : analyse fonctionnelle, plans, règles d'hygiène et de sécurité"],["Mise en route","Démarrage de l'installation avec les automaticiens"],["Suivi des fonctions","Observation de chaque fonction au moment où la production l'utilise réellement"],["Justification","Comparaison avec les documents internes pour établir la conformité de chaque fonction"],["Écarts","Signalement, correction avec les automaticiens, puis nouvelle vérification"]])}</section>
+  <section id="s-conception">${IH(4,"Les points de contrôle")}
+    <p>Chaque repère du schéma correspond à une famille de fonctions suivies. Cliquez dessus pour voir ce qui a été vérifié.</p>
+    <div class="qz"><div class="qz-fig"><svg viewBox="0 0 680 270" role="img" aria-label="Schéma simplifié du stockage et de la distribution">
+      <path class="qz-p" d="${pipe}"/><path class="qz-flow" d="${pipe}"/>
+      ${[90,170,250].map((x,i)=>`<path class="qz-t" d="M${x-28} 52 q28 -18 56 0 v80 q-28 22 -56 0z"/><text class="qz-l" x="${x}" y="100" text-anchor="middle">cuve ${i+1}</text>`).join('')}
+      <circle class="qz-m" cx="330" cy="200" r="15"/><path class="qz-l2" d="M323 193 L338 200 L323 207Z"/>
+      ${[70,135,200].map((y,i)=>`<rect class="qz-t" x="600" y="${y-18}" width="70" height="36" rx="5"/><text class="qz-l" x="635" y="${y+5}" text-anchor="middle">atelier ${i+1}</text>`).join('')}
+      <text class="qz-l" x="330" y="235" text-anchor="middle">pompe</text><text class="qz-l" x="470" y="58" text-anchor="start">vannes</text>
+      ${QP.map((q,i)=>`<g class="qz-pt${q.ok?'':' ko'}" data-q="${i}" tabindex="0" role="button" aria-label="Point ${q.n} : ${q.t}"><circle class="hit" cx="${q.x}" cy="${q.y}" r="20"/><circle class="ring" cx="${q.x}" cy="${q.y}" r="13"/><circle class="dot" cx="${q.x}" cy="${q.y}" r="11"/><text x="${q.x}" y="${q.y+4}" text-anchor="middle">${q.n}</text></g>`).join('')}
+    </svg><div class="qz-leg"><span><i class="ok"></i>conforme du premier coup</span><span><i class="ko"></i>écart trouvé puis levé</span></div></div>
+    <div class="qz-card" id="qz-card" aria-live="polite"></div></div></section>
+  <section id="s-resultats">${IH(5,"Résultats")}
+    <p>Chaque fonction suivie a été justifiée conforme à partir des documents internes, ou corrigée puis vérifiée à nouveau. L'installation a ainsi pu être utilisée par la production en toute confiance.</p></section>
+  <section id="s-bilan">${IH(6,"Bilan")}
+    <ul class="lst"><li><b>S'organiser :</b> les fonctions à suivre étaient nombreuses et souvent longues. J'ai appris à planifier mon suivi et à m'adapter au rythme de la production, pour être présent au moment où chaque fonction était réellement utilisée.</li>
+    <li><b>Travailler avec les automaticiens :</b> décrire précisément un écart pour qu'il soit corrigé vite.</li>
+    <li><b>Compétences :</b> lecture d'une analyse fonctionnelle et de plans, hygiène et sécurité des installations, rigueur dans la justification.</li></ul></section>${IDOC}`;
+}
+function qualifFx(){
+  const card=$('#qz-card');if(!card)return;
+  const show=i=>{const q=QP[i];document.querySelectorAll('.qz-pt').forEach(g=>g.classList.toggle('on',g.dataset.q==i));
+    card.innerHTML=`<div class="qz-n">Point ${q.n}</div><h4>${q.t}</h4><p>${q.c}</p><p class="qz-st ${q.ok?'ok':'ko'}">${q.ok?'✓ Conforme':'⚠ Écart trouvé, puis levé'}</p><p class="qz-a">${q.a}</p>`};
+  document.querySelectorAll('.qz-pt').forEach(g=>{g.onclick=()=>show(+g.dataset.q);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();show(+g.dataset.q)}}});show(0);
+}
+
+/* --- 2. pertes liquides sur un stockage avant expédition --- */
+const PCAT=[["Matière partie au rinçage",41],["Erreurs d'automatisme",27],["Erreurs de réglage",18],["Fonds de cuve",7],["Fuites",4],["Autres",3]];
+const PSH=["Rinçages","Automatisme","Réglages","Fonds de cuve","Fuites","Autres"];
+function illuPertes(p){
+  return `${ILLU_NOTE("L'installation, les situations")}
+  <section id="s-resume">${IH(1,"Résumé")}
+    <p>Avant d'être envoyée vers le process, une matière liquide passe par un ensemble de cuves de stockage. Une partie se perd en route : surtout de la matière qui reste dans les cuves à la vidange et part au rinçage, mais aussi à cause d'erreurs d'automatisme ou d'erreurs de réglage. J'ai mesuré ces pertes, trouvé celles qui pesaient le plus, puis mis en place avec l'équipe des actions ciblées.</p>
+    <div class="kpi"><div><b>−5 %</b><span>de pertes sur le service</span></div><div><b>3 causes</b><span>sur 6 concentraient l'essentiel des pertes</span></div><div><b>0 €</b><span>d'investissement : méthodes et réglages</span></div></div></section>
+  <section id="s-contexte">${IH(2,"Contexte et objectifs")}
+    <p>Les pertes étaient connues globalement, par un bilan entre ce qui entre dans le stockage et ce qui en sort, mais pas leur origine. L'objectif : comprendre où part la matière et la réduire sans investissement.</p></section>
+  <section id="s-fil">${IH(3,"Démarche")}
+    ${IPH([["Mesurer","Relevé des pertes par cause pendant plusieurs semaines, avec les opérateurs"],["Analyser","Classement des causes, recherche des origines avec l'équipe"],["Agir","Actions sur les trois premières causes, avec la production et les automaticiens"],["Suivre","Indicateur suivi chaque semaine, actions intégrées aux standards"]])}</section>
+  <section id="s-conception">${IH(4,"Où part la matière")}
+    <p>Le diagramme de Pareto classe les causes de la plus importante à la moins importante : les barres donnent la part de chaque cause, la ligne le cumul. Survolez les barres pour lire les valeurs.</p>
+    <div class="qc" id="pp"><svg viewBox="0 0 640 300" aria-label="Diagramme de Pareto des pertes par cause, données fictives"></svg><div class="qc-tip" hidden></div></div>
+    <figcaption>Répartition des pertes par cause (données fictives).</figcaption></section>
+  <section id="s-resultats">${IH(5,"Actions et résultats")}
+    <ul class="lst"><li><b>Rinçages :</b> la matière n'était pas entièrement enlevée lors de la vidange et partait avec l'eau de rinçage. Vidange améliorée et vérifiée avant chaque rinçage.</li>
+    <li><b>Erreurs d'automatisme :</b> chaque incident relevé et analysé, puis les séquences de l'automate corrigées avec les automaticiens.</li>
+    <li><b>Erreurs de réglage :</b> réglages de référence écrits et affichés au poste, pour que chaque équipe parte des mêmes valeurs.</li></ul>
+    <p>Résultat : <b>5 % de pertes en moins</b> sur le service, avec un gain qui tient dans le temps.</p></section>
+  <section id="s-bilan">${IH(6,"Bilan")}
+    <ul class="lst"><li><b>Ce que j'en retiens :</b> mesurer avant d'agir, et impliquer les opérateurs dès les relevés : une partie des solutions venait d'eux.</li>
+    <li><b>Compétences :</b> amélioration continue, bilan matière, analyse de Pareto, Excel, animation d'un groupe de travail.</li></ul></section>${IDOC}`;
+}
+function pertesFx(){
+  const box=$('#pp');if(!box)return;const svg=box.querySelector('svg'),tip=box.querySelector('.qc-tip');
+  const X0=50,X1=630,Y0=200,Y1=20,bw=(X1-X0)/PCAT.length,y=v=>Y0-(Y0-Y1)*v/100;let cum=0;const cp=[],cums=[];
+  svg.innerHTML=[0,25,50,75,100].map(v=>`<line class="qc-g" x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}"/><text class="qc-ax" x="${X0-8}" y="${y(v)+4}" text-anchor="end">${v} %</text>`).join('')+
+    PCAT.map(([n,v],i)=>{cum+=v;cums.push(cum);cp.push([X0+bw*(i+.5),y(cum)]);return `<g class="pp-b" data-i="${i}"><rect class="hit" x="${X0+bw*i}" y="${Y1}" width="${bw}" height="${Y0-Y1}"/><rect class="pp-r${i<3?' top':''}" x="${X0+bw*i+6}" y="${y(v)}" width="${bw-12}" height="${Y0-y(v)}" rx="4" style="--d:${i*.08}s"/><text class="qc-ax" x="${X0+bw*(i+.5)}" y="${y(v)-6}" text-anchor="middle">${v} %</text><foreignObject x="${X0+bw*i}" y="${Y0+6}" width="${bw}" height="80"><div class="pp-lb" xmlns="http://www.w3.org/1999/xhtml"><span class="lg">${n}</span><span class="sh">${PSH[i]}</span></div></foreignObject></g>`}).join('')+
+    `<path class="qc-l cum" pathLength="1" d="M${cp.map(p=>p.join(' ')).join(' L')}"/>${cp.map(([a,b])=>`<circle class="pp-c" cx="${a}" cy="${b}" r="4"/>`).join('')}<text class="qc-bl" x="${cp[2][0]-10}" y="${cp[2][1]-12}" text-anchor="end">cumul ${cums[2]} %</text><text class="qc-fict" x="${X1}" y="10" text-anchor="end">données fictives</text>`;
+  goOnView(box);
+  svg.querySelectorAll('.pp-b').forEach(g=>{g.onpointerenter=()=>{const i=+g.dataset.i,r=svg.getBoundingClientRect();svg.querySelectorAll('.pp-b').forEach(h=>h.classList.toggle('dim',h!==g));
+    tipAt(box,tip,`<b>${PCAT[i][1]} % des pertes</b><span>${PCAT[i][0]} · cumul ${cums[i]} %</span>`,(X0+bw*(i+.5))*r.width/640,y(PCAT[i][1])*r.height/300)};});
+  svg.onpointerleave=()=>{tip.hidden=true;svg.querySelectorAll('.pp-b').forEach(h=>h.classList.remove('dim'))};
+}
+
+/* --- 3. stage : contrôle des mesures de température, analyses de laboratoire --- */
+const MINS=[
+ {n:"Chambre froide de stockage",u:"°C",emt:0.5,pts:[["2 °C",0.2],["4 °C",0.1],["6 °C",0.3]],ko:0,res:"Conforme sur toute la plage de conservation des yaourts."},
+ {n:"Réfrigérateur d'échantillons",u:"°C",emt:0.5,pts:[["2 °C",0.3],["4 °C",0.6],["6 °C",0.9]],ko:1,res:"Le thermomètre affiche une température trop haute : il est remplacé, puis le nouveau est vérifié conforme."},
+ {n:"Enregistreur de quai d'expédition",u:"°C",emt:1,pts:[["2 °C",-0.3],["4 °C",-0.2],["6 °C",0.1]],ko:0,res:"Conforme : les enregistrements de température des expéditions sont fiables."}];
+function illuMetro(p){
+  return `${ILLU_NOTE("Les équipements, les situations")}
+  <section id="s-resume">${IH(1,"Résumé")}
+    <p>Pendant ce stage au laboratoire d'une usine de <b>yaourts</b>, j'ai d'abord contrôlé les thermomètres qui surveillent la température des frigos et des chambres froides, en les comparant à un <b>thermomètre de référence</b>. J'ai ensuite participé aux contrôles bactériologiques et chimiques réalisés sur la production.</p></section>
+  <section id="s-contexte">${IH(2,"Contexte et objectifs")}
+    <p>Un yaourt doit rester au froid, de la sortie de la ligne jusqu'à l'expédition. Si un thermomètre de frigo affiche une température fausse, un produit peut être stocké trop chaud sans que personne ne le voie. Les contrôles du laboratoire servent ensuite à vérifier que chaque lot est conforme avant d'être libéré.</p></section>
+  <section id="s-fil">${IH(3,"Démarche")}
+    ${IPH([["Recenser","Liste des thermomètres des frigos, chambres froides et quais, avec leur emplacement"],["Comparer","Mesure côte à côte avec le thermomètre de référence, à plusieurs températures"],["Décider","Conforme, réglé puis revérifié, ou retiré du service"],["Analyser","Participation aux contrôles bactériologiques et chimiques"]])}</section>
+  <section id="s-conception">${IH(4,"Contrôler une mesure de température")}
+    <p>Pour chaque thermomètre : on place le thermomètre de référence à côté, on compare les deux lectures aux températures de conservation, et on vérifie que l'écart reste dans la tolérance. Choisissez un équipement.</p>
+    <div class="mt"><div class="mt-tabs" role="tablist">${MINS.map((m,i)=>`<button role="tab" data-m="${i}" aria-selected="${i==0}">${m.n}</button>`).join('')}</div>
+    <div class="mt-main"><div class="qc" id="mc"><svg viewBox="0 0 560 260"></svg><div class="qc-tip" hidden></div></div><div class="mt-side" id="ms" aria-live="polite"></div></div></div>
+    <figcaption>Écart avec le thermomètre de référence à chaque point de contrôle (données fictives).</figcaption></section>
+  <section id="s-resultats">${IH(5,"Contrôles de laboratoire")}
+    <p>En parallèle, j'ai participé aux analyses quotidiennes sur les yaourts prélevés en production :</p>
+    <div class="m5"><div class="rv"><b>Bactériologie</b><span>Ferments lactiques, levures et moisissures, germes indésirables : ensemencement, incubation et lecture</span></div><div class="rv" style="transition-delay:.08s"><b>Chimie</b><span>pH et acidité, qui suivent la fermentation, matière grasse, extrait sec</span></div><div class="rv" style="transition-delay:.16s"><b>Traçabilité</b><span>Enregistrement des résultats et alerte en cas de valeur hors norme</span></div></div></section>
+  <section id="s-bilan">${IH(6,"Bilan")}
+    <ul class="lst"><li><b>Ce que j'en retiens :</b> un résultat d'analyse n'a de valeur que si l'instrument qui l'a produit a été vérifié.</li>
+    <li><b>Compétences :</b> métrologie, microbiologie, chimie analytique, rigueur et traçabilité de laboratoire.</li></ul></section>${IDOC}`;
+}
+function metroFx(){
+  const box=$('#mc');if(!box)return;const svg=box.querySelector('svg'),tip=box.querySelector('.qc-tip'),side=$('#ms');
+  const draw=k=>{const m=MINS[k],n=m.pts.length,X0=110,X1=500,Y0=210,Y1=24,lim=m.emt*1.6,y=v=>(Y0+Y1)/2-(Y0-Y1)/2*v/lim,x=i=>X0+(X1-X0)*(n==1?.5:i/(n-1));
+    const f=v=>fr1(v.toFixed(1));
+    svg.innerHTML=`<rect class="qc-band" x="${X0-20}" y="${y(m.emt)}" width="${X1-X0+40}" height="${y(-m.emt)-y(m.emt)}" rx="3"/><line class="qc-g" x1="${X0-20}" x2="${X1+20}" y1="${y(0)}" y2="${y(0)}"/>
+      <text class="qc-bl" x="${X0-20}" y="${y(m.emt)-8}">tolérance ± ${f(m.emt)} ${m.u}</text><text class="qc-ax" x="${X0-26}" y="${y(0)+4}" text-anchor="end">0</text>
+      <text class="qc-ax" x="${X0-26}" y="${y(m.emt)+4}" text-anchor="end">+${f(m.emt)}</text><text class="qc-ax" x="${X0-26}" y="${y(-m.emt)+4}" text-anchor="end">−${f(m.emt)}</text>
+      ${m.pts.map(([r,e],i)=>{const ko=Math.abs(e)>m.emt;return `<g class="mt-p${ko?' ko':''}" data-i="${i}"><rect class="hit" x="${x(i)-30}" y="${Y1}" width="60" height="${Y0-Y1+30}"/><line class="mt-s" x1="${x(i)}" x2="${x(i)}" y1="${y(0)}" y2="${y(e)}"/><circle cx="${x(i)}" cy="${y(e)}" r="7" style="--d:${i*.12}s"/><text class="qc-ax" x="${x(i)}" y="${Y0+26}" text-anchor="middle">${r}</text>${ko?`<text class="mt-k" x="${i==n-1?x(i)+12:x(i)}" y="${y(e)-14}" text-anchor="${i==n-1?'end':'middle'}">⚠ hors tolérance</text>`:''}</g>`}).join('')}
+      <text class="qc-fict" x="${X0-20}" y="254">données fictives</text>`;
+    svg.setAttribute('aria-label',`Contrôle ${m.n}, écarts par point, données fictives`);box.classList.remove('go');void box.offsetWidth;box.classList.add('go');
+    side.innerHTML=`<h4>${m.n}</h4><dl><div><dt>Référence</dt><dd>Thermomètre de référence</dd></div><div><dt>Tolérance</dt><dd>± ${f(m.emt)} ${m.u}</dd></div></dl><p class="qz-st ${m.ko?'ko':'ok'}">${m.ko?'⚠ Hors tolérance':'✓ Conforme'}</p><p class="qz-a">${m.res}</p>`;
+    svg.querySelectorAll('.mt-p').forEach(g=>g.onpointerenter=()=>{const i=+g.dataset.i,[r,e]=m.pts[i],R=svg.getBoundingClientRect();tipAt(box,tip,`<b>Écart ${e>0?'+':''}${f(e)} ${m.u}</b><span>${r} · tolérance ± ${f(m.emt)}</span>`,x(i)*R.width/560,y(e)*R.height/260)});
+    svg.onpointerleave=()=>tip.hidden=true;
+    document.querySelectorAll('.mt-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m==k))};
+  document.querySelectorAll('.mt-tabs button').forEach(b=>b.onclick=()=>draw(+b.dataset.m));draw(0);
+}
+const ILLU={qualif:[illuQualif,qualifFx],pertes:[illuPertes,pertesFx],metro:[illuMetro,metroFx]};
+
+/* fusionné dans illu.js */
+
 /* ---------- routage ---------- */
 let page='';
 function route(){
@@ -762,7 +896,7 @@ function route(){
   if(want!=page){if(cadStop){cadStop();cadStop=null}
     v.innerHTML=p?projet(p):ok?orgPage(ok):want=='contact'?contact():want=='parcours'?parcours():home();page=want;if(!anchor)scrollTo(0,0);
     pageFx(v);
-    if(p){const o=ORG[p.org];cad(getComputedStyle(document.documentElement).getPropertyValue(o.c.slice(4,-1)).trim()||"#80276C",p.stl);if(p.body){chartEssai();heroDraw();countUp();ctxIllu();cdcVid();rdm();section();bands();rdv();evo();sim()}}
+    if(p){const o=ORG[p.org];cad(getComputedStyle(document.documentElement).getPropertyValue(o.c.slice(4,-1)).trim()||"#80276C",p.stl);if(p.illu)ILLU[p.illu][1]();if(p.body){chartEssai();heroDraw();countUp();ctxIllu();cdcVid();rdm();section();bands();rdv();evo();sim()}}
     const fs=v.querySelector('.fr-scroll'),td=v.querySelector('.now');if(fs&&td&&fs.scrollWidth>fs.clientWidth)fs.scrollLeft=td.offsetLeft-fs.clientWidth/2;
     v.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('s-'+a.dataset.sec).scrollIntoView({behavior:'smooth'})});
     tocSpy();
