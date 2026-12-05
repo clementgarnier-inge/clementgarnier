@@ -12,7 +12,7 @@ const L=(fr,en)=>LANG=='en'?en:fr;
    Les textes s'écrivent ["français","english"] ; une chaîne seule vaut pour les deux langues. */
 const ORG={
  ensam:{type:"ecole",ordre:1,nom:"Arts et Métiers",court:"ENSAM",logo:"img/logo-ensam.png",lieu:["Campus de Paris (75)","Paris campus, France"],per:"2026 → 2029",a:2026.67,b:2029.6,
-   dip:["Programme Grande École en apprentissage, ingénieur généraliste","Grande École programme (apprenticeship), general engineering degree"],
+   dip:["Programme Grande École en apprentissage, ingénieur généraliste. Alternance chez LORRY (groupe Demathieu Bard) à Marly, en rythme école / entreprise sur 3 ans","Grande École programme (apprenticeship), general engineering degree. Work-study at LORRY (Demathieu Bard group) in Marly, alternating school and company over 3 years"],
    desc:["Cycle ingénieur généraliste en alternance : trois ans entre le campus de Paris et l'entreprise, avec un projet d'école par semestre.","General engineering degree on a work-study basis: three years split between the Paris campus and the company, with one school project per semester."],
    appris:[["Conception mécanique et CAO (CATIA V6)","Mechanical design and CAD (CATIA V6)"],["Résistance des matériaux, éléments finis","Strength of materials, finite elements"],["Choix des matériaux et des procédés","Material and process selection"],["Essais, métrologie, analyse de données","Testing, metrology, data analysis"]],
    c:"var(--ensam)",t:"var(--ensam-t)",c2:"var(--gold)",disp:'"Zilla Slab",Georgia,serif',anim:"gears",charte:1},
@@ -22,7 +22,7 @@ const ORG={
    appris:[["Mathématiques","Mathematics"],["Génie mécanique","Mechanical engineering"],["Génie électrique","Electrical engineering"],["Physique","Physics"],["Anglais","English"]],
    c:"var(--ats)",t:"var(--ats-t)",c2:"#f2c14e",disp:'"Space Grotesk",sans-serif',anim:"waves"},
  iut:{type:"ecole",ordre:3,nom:"BUT Chimie",court:"IUT de Rennes",logo:"img/logo-iut.png",lieu:["IUT de Rennes (35)","IUT de Rennes, France"],per:"2022 → 2025",a:2022.67,b:2025.5,
-   dip:["Bachelor universitaire de technologie, parcours industriel, mention assez bien","Bachelor of Technology in Chemistry, industrial track, with honours"],
+   dip:["Bachelor universitaire de technologie Chimie, mention assez bien","Bachelor of Technology in Chemistry, with honours"],x3:{k:["Spécialisation","Specialisation"],v:["Parcours industriel","Industrial track"]},
    desc:["Trois ans de chimie appliquée, orientés vers les procédés industriels, avec des expériences en entreprise chez Lactalis.","Three years of applied chemistry focused on industrial processes, with work experience at Lactalis."],
    appris:[["Procédés d'extraction, séchage, concentration","Extraction, drying and concentration processes"],["Distillation, centrifugation, filtration","Distillation, centrifugation, filtration"],["Fonctionnement d'installations industrielles (tour de séchage)","Operating industrial plants (spray dryer)"],["Analyses physico-chimiques et microbiologiques","Physico-chemical and microbiological analysis"]],
    c:"var(--iut)",t:"var(--iut-t)",c2:"#FFCB00",disp:'"Space Grotesk",sans-serif',anim:"flask",charte:1},
@@ -184,7 +184,7 @@ function orgPage(k){
   <section class="band o-hero"><svg class="bg" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${motifBg(o)}</svg><div class="wrap"><div>
     <div class="crumb"><a href="#accueil">${tx(UI.accueil)}</a> › ${tx(UI[o.type])}</div>
     <div class="typ">${tx(UI[o.type])} · ${o.per}</div><h1>${o.nom}</h1><p class="lead">${tx(o.desc)}</p></div>
-    <dl class="cart o-cart"><div class="c-logo">${o.logo?`<img src="${o.logo}" alt="${o.court}">`:`<span>${o.court}</span>`}</div><div><dt>${tx(UI.lieu)}</dt><dd>${tx(o.lieu)}</dd></div><div><dt>${tx(UI.periode)}</dt><dd>${o.per}</dd></div><div style="grid-column:1/-1"><dt>${tx(o.type=="ecole"?UI.diplome:UI.role)}</dt><dd>${tx(o.dip)}</dd></div></dl>
+    <dl class="cart o-cart${o.x3?' o-cart3':''}"><div class="c-logo">${o.logo?`<img src="${o.logo}" alt="${o.court}">`:`<span>${o.court}</span>`}</div><div><dt>${tx(UI.lieu)}</dt><dd>${tx(o.lieu)}</dd></div><div><dt>${tx(UI.periode)}</dt><dd>${o.per}</dd></div>${o.x3?`<div class="x3"><dt>${tx(o.x3.k)}</dt><dd>${tx(o.x3.v)}</dd></div>`:''}<div style="grid-column:1/-1"><dt>${tx(o.type=="ecole"?UI.diplome:UI.role)}</dt><dd>${tx(o.dip)}</dd></div></dl>
   </div></section>
   <section class="band"><div class="wrap">
     ${o.appris.length?`<div class="o-learn rv"><h2>${tx(UI.appris)}</h2><ul>${o.appris.map(a=>`<li>${tx(a)}</li>`).join('')}</ul></div>`:''}
