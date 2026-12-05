@@ -715,6 +715,11 @@ tr.hl td{background:color-mix(in srgb,var(--acc-t) 10%,transparent)}
 .md-s{font-style:normal}
 @media(max-width:700px){.md-s{display:none}}
 
+.conf{display:flex;gap:14px;align-items:flex-start;margin:0 0 36px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-left:4px solid var(--acc);border-radius:10px;background:color-mix(in srgb,var(--acc) 6%,var(--panel))}
+.conf svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--acc-t);stroke-width:1.8;stroke-linecap:round;margin-top:1px}
+.conf b{display:block;color:var(--acc-t);margin-bottom:2px}
+.conf span{font-size:15px;color:var(--ink);line-height:1.5}
+
 .spin1{animation:sp 6s linear infinite}.spin-1{animation:sp 4s linear infinite reverse}@keyframes sp{to{transform:rotate(360deg)}}
 .fl{animation:fl 1.4s linear infinite}@keyframes fl{to{stroke-dashoffset:-40}}.fan{animation:sp 1.2s linear infinite;transform-origin:300px 90px}@keyframes sp{to{transform:rotate(360deg)}}
 .wv{animation:wv 3s linear infinite}@keyframes wv{to{transform:translateX(-100px)}}

@@ -739,7 +739,7 @@ async function cad(acc,files){
 }
 
 /* ---------- cas illustratifs (situations et données fictives) ---------- */
-const ILLU_NOTE=w=>`${LANG=='en'?`<p class="note" lang="en">${tx(UI.enOnly)}</p>`:''}<p class="note"><b>Cas illustratif.</b> ${w} et les chiffres présentés ici sont fictifs. Les documents réels appartiennent à l'entreprise et restent confidentiels : cette page montre seulement ma démarche.</p>`;
+const ILLU_NOTE=w=>`${LANG=='en'?`<p class="note" lang="en">${tx(UI.enOnly)}</p>`:''}`;
 const IH=(i,t)=>`<h2><span>${i}</span>${t}</h2>`;
 const fr1=v=>String(v).replace('.',',');
 const IDOC=`<section id="s-documents" style="border:0">${IH(7,"Documents")}<p class="ph">Les documents réels sont confidentiels et ne sont pas publiés. Je peux présenter ce travail de vive voix lors d'un entretien.</p></section>`;
@@ -875,7 +875,7 @@ const ILLU={qualif:[illuQualif,qualifFx],pertes:[illuPertes,pertesFx],metro:[ill
 /* ---------- modes de lecture : aperçu, essentiel, rapport complet ---------- */
 let MODE=3;try{const s=+localStorage.getItem('mode');if([1,2,3].includes(s))MODE=s;else MODE=1}catch(e){MODE=1}
 const MODES=[[1,["Aperçu","Overview"],["vue d'ensemble","the big picture"]],[2,["L'essentiel","Key points"],["les étapes clés","the main steps"]],[3,["Rapport complet","Full report"],["tous les détails","every detail"]]];
-const hasModes=p=>!!(p.body||p.illu);
+const hasModes=p=>!!p.body;
 function readMin(html){
   const t=html.replace(/<(script|style)[\s\S]*?<\/\1>/g,'').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]+>/g,' ');
   const w=t.split(/\s+/).filter(x=>/[a-zà-ÿ0-9]/i.test(x)).length;
@@ -883,6 +883,7 @@ function readMin(html){
   return Math.max(1,Math.round(w/210+f*.2));
 }
 function modeBar(p){
+  if(p.illu)return `<div class="wrap"><div class="conf" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><div><b>${L('Projet confidentiel · une seule version','Confidential project · single version')}</b><span>${L("Les documents réels appartiennent à l'entreprise et ne sont pas publiés. Cette page illustre ma démarche avec une installation, des situations et des résultats fictifs : elle existe donc en une seule version, la version complète.","The real documents belong to the company and are not published. This page illustrates my approach with a fictitious installation, situations and results, so it comes in a single version: the full one.")}</span></div></div></div>`;
   if(!hasModes(p))return '';
   const mins=MODES.map(([m])=>readMin(repHtml(p,m)));
   return `<div class="wrap"><div class="modes" role="tablist" aria-label="${L('Mode de lecture','Reading mode')}"><span class="md-l">${L('Mode de lecture','Reading mode')}</span>
