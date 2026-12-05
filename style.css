@@ -596,6 +596,15 @@ tr.hl td{background:color-mix(in srgb,var(--acc-t) 10%,transparent)}
 @media(max-width:520px){.o-cart3{grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.25fr)}.o-cart3 .x3 dd{font-size:13.5px}}
 @media(max-width:520px){.o-cart3>div{padding:10px 8px}.o-cart3 dd{font-size:14px}}
 .o-cart:not(.o-cart3){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* gabarit commun des encadrés */
+@media(min-width:901px){.o-hero .wrap,.o-hero .wrap:has(.o-cart3){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.o-hero .wrap{align-items:center}
+.o-cart{width:100%;max-width:600px;justify-self:end}
+.o-cart .c-logo{height:96px;min-height:0}
+.o-cart>div:not(.c-logo){display:flex;flex-direction:column;justify-content:center}
+.o-cart{grid-template-rows:96px 80px 80px}
+@media(max-width:900px){.o-cart{justify-self:stretch;max-width:none}}
+@media(max-width:520px){.o-cart{grid-template-rows:88px 84px 84px}.o-cart .c-logo{height:88px}}
 
 .menu .dd>button.on{color:var(--ink);background:var(--panel)}
 

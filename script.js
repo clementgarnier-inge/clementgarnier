@@ -27,11 +27,11 @@ const ORG={
    appris:[["Procédés d'extraction, séchage, concentration","Extraction, drying and concentration processes"],["Distillation, centrifugation, filtration","Distillation, centrifugation, filtration"],["Fonctionnement d'installations industrielles (tour de séchage)","Operating industrial plants (spray dryer)"],["Analyses physico-chimiques et microbiologiques","Physico-chemical and microbiological analysis"]],
    c:"var(--iut)",t:"var(--iut-t)",c2:"#FFCB00",disp:'"Space Grotesk",sans-serif',anim:"flask",charte:1},
  lorry:{type:"entreprise",ordre:1,nom:"LORRY",court:"LORRY",on:"#041A3E",hacc:"#ED6608",hbg:"#041A3E",hon:"#fff",htt:"#ED6608",logo:"img/logo-db.png",lieu:["Marly (57)","Marly, France"],per:"2026 → 2029",a:2026.67,b:2029.6,
-   dip:["Apprenti ingénieur, génie climatique (CVC)","Engineering apprentice, HVAC"],
+   dip:["Apprenti ingénieur, génie climatique (CVC)","Engineering apprentice, HVAC"],x3:{k:["Groupe","Group"],v:["Demathieu Bard","Demathieu Bard"]},
    desc:["Entreprise de génie climatique, aujourd'hui dans le groupe Demathieu Bard, où j'effectue mon apprentissage pendant mes trois années aux Arts et Métiers.","HVAC company, now part of the Demathieu Bard group, where I do my apprenticeship during my three years at Arts et Métiers."],
    appris:[],c:"var(--lorry)",t:"var(--lorry-t)",c2:"light-dark(#041A3E,#FFB27A)",disp:'"Space Grotesk",sans-serif',anim:"duct",charte:1},
  lactalis:{type:"entreprise",ordre:2,nom:"Lactalis",court:"Lactalis",logo:"img/logo-lactalis.png",lieu:["Retiers (35) et Laval (53)","Retiers and Laval, France"],per:"2024 → 2026",a:2024,b:2026.67,
-   dip:["Stage, intérims et alternance en production et en laboratoire","Internship, temporary contracts and work-study in production and lab"],
+   dip:["Stage, intérims et alternance en production et en laboratoire","Internship, temporary contracts and work-study in production and lab"],x3:{k:["Secteur","Sector"],v:["Industrie laitière","Dairy industry"]},
    desc:["Groupe laitier où j'ai fait mes premières armes : laboratoire et métrologie à Laval, puis production et amélioration continue à Retiers.","Dairy group where I started out: lab work and metrology in Laval, then production and continuous improvement in Retiers."],
    appris:[["Qualification d'installation et analyse fonctionnelle","Plant qualification and functional analysis"],["Amélioration continue, analyse des pertes","Continuous improvement, loss analysis"],["Hygiène, sécurité et traçabilité","Hygiene, safety and traceability"],["Contrôles qualité et métrologie","Quality control and metrology"]],
    c:"var(--lact)",t:"var(--lact-t)",c2:"#47C8F1",disp:'"Space Grotesk",sans-serif',anim:"drop",charte:1}
