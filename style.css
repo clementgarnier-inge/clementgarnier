@@ -595,6 +595,7 @@ tr.hl td{background:color-mix(in srgb,var(--acc-t) 10%,transparent)}
 @media(max-width:520px){.o-cart3 .x3 dd{white-space:nowrap;font-size:14px}}
 @media(max-width:520px){.o-cart3{grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.25fr)}.o-cart3 .x3 dd{font-size:13.5px}}
 @media(max-width:520px){.o-cart3>div{padding:10px 8px}.o-cart3 dd{font-size:14px}}
+.o-cart:not(.o-cart3){grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .menu .dd>button.on{color:var(--ink);background:var(--panel)}
 
