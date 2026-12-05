@@ -183,8 +183,8 @@ function orgPage(k){
   return `<div style="${orgVars(o)}">
   <section class="band o-hero"><svg class="bg" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${motifBg(o)}</svg><div class="wrap"><div>
     <div class="crumb"><a href="#accueil">${tx(UI.accueil)}</a> › ${tx(UI[o.type])}</div>
-    ${o.logo?`<div class="o-logo"><img src="${o.logo}" alt="${o.nom}"></div>`:""}<div class="typ">${tx(UI[o.type])} · ${o.per}</div><h1>${o.nom}</h1><p class="lead">${tx(o.desc)}</p></div>
-    <dl class="cart"><div><dt>${tx(UI.lieu)}</dt><dd>${tx(o.lieu)}</dd></div><div><dt>${tx(UI.periode)}</dt><dd>${o.per}</dd></div><div style="grid-column:1/-1"><dt>${tx(o.type=="ecole"?UI.diplome:UI.role)}</dt><dd>${tx(o.dip)}</dd></div></dl>
+    <div class="typ">${tx(UI[o.type])} · ${o.per}</div><h1>${o.nom}</h1><p class="lead">${tx(o.desc)}</p></div>
+    <dl class="cart o-cart"><div class="c-logo">${o.logo?`<img src="${o.logo}" alt="${o.court}">`:`<span>${o.court}</span>`}</div><div><dt>${tx(UI.lieu)}</dt><dd>${tx(o.lieu)}</dd></div><div><dt>${tx(UI.periode)}</dt><dd>${o.per}</dd></div><div style="grid-column:1/-1"><dt>${tx(o.type=="ecole"?UI.diplome:UI.role)}</dt><dd>${tx(o.dip)}</dd></div></dl>
   </div></section>
   <section class="band"><div class="wrap">
     ${o.appris.length?`<div class="o-learn rv"><h2>${tx(UI.appris)}</h2><ul>${o.appris.map(a=>`<li>${tx(a)}</li>`).join('')}</ul></div>`:''}

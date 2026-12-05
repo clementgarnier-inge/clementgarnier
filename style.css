@@ -581,4 +581,15 @@ tr.hl td{background:color-mix(in srgb,var(--acc-t) 10%,transparent)}
 .o-logo{display:inline-grid;place-items:center;background:#fff;border-radius:8px;padding:8px 12px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .o-logo img{display:block;height:44px;width:auto}
 
+.o-cart{overflow:hidden}
+.o-cart .c-logo{grid-column:1/-1;border-right:0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);display:flex;align-items:center;justify-content:center;background:#fff;min-height:88px;padding:14px 20px}
+.o-cart .c-logo img{display:block;max-height:60px;max-width:100%;width:auto}
+.o-cart .c-logo span{font:700 26px var(--disp);color:var(--acc);letter-spacing:.02em}
+
 .menu .dd>button.on{color:var(--ink);background:var(--panel)}
+
+.spin1{animation:sp 6s linear infinite}.spin-1{animation:sp 4s linear infinite reverse}@keyframes sp{to{transform:rotate(360deg)}}
+.fl{animation:fl 1.4s linear infinite}@keyframes fl{to{stroke-dashoffset:-40}}.fan{animation:sp 1.2s linear infinite;transform-origin:300px 90px}@keyframes sp{to{transform:rotate(360deg)}}
+.wv{animation:wv 3s linear infinite}@keyframes wv{to{transform:translateX(-100px)}}
+.dp{animation:dp 2.2s ease-in infinite}@keyframes dp{0%{transform:translateY(-40px);opacity:0}20%{opacity:1}80%{transform:translateY(70px);opacity:1}100%{transform:translateY(80px);opacity:0}}
+.bb{animation:bb 2.4s ease-in infinite}@keyframes bb{from{transform:translateY(0);opacity:1}to{transform:translateY(-70px);opacity:0}}
