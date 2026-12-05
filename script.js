@@ -627,21 +627,17 @@ function tplReport(p){
   <section id="s-bilan">${H('bilan',6)}${ph("Ce qui a marché, ce qui n'a pas marché et pourquoi, ce que je ferais autrement, les compétences acquises.","What worked, what did not and why, what I would do differently, the skills gained.")}</section>
   <section id="s-documents" style="border:0">${H('documents',7)}<div class="docs"><span class="btn ghost">${L("Rapport (PDF)","Report (PDF)")}</span><span class="btn ghost">${L("Support de présentation","Slides")}</span><span class="btn ghost">${L("Annexes","Appendices")}</span></div></section>`;
 }
+function body3(p){return `${p.body?`${LANG=='en'?`<p class="note" lang="en">${tx(UI.enOnly)}</p>`:''}<p class="note">Première version du rapport, rédigée à partir des documents du projet au 5 décembre 2026. Les passages entre crochets restent à compléter ; l'essai de la V2 sera ajouté après le 7 décembre.</p>${rapportPied()}`:p.illu?ILLU[p.illu][0](p):`<p class="note">${tx(UI.modele)}</p>${tplReport(p)}`}`}
 function projet(p){
   const o=ORG[p.org],sib=P.filter(x=>x.org==p.org),i=sib.indexOf(p),prev=sib[i-1],next=sib[i+1];
   const secs=p.body?SEC_PIED:TPL_SECS.map(([k,n])=>[k,tx(n)]);
   return `<div style="${orgVars(o)}">
-  <section class="band p-hero"><div class="wrap ${p.body?'ph-grid':''}"><div>
+  <section class="band p-hero"><div class="wrap ${p.body||p.illu&&p.img?'ph-grid':''}"><div>
     <div class="crumb"><a href="#accueil">${tx(UI.accueil)}</a> › <a href="${orgHref(p.org)}">${o.nom}</a></div>
     <h1>${tx(p.titre)}</h1><p class="lead">${tx(p.res)}</p>
     <dl class="cart"><div><dt>${tx(UI.cadre)}</dt><dd>${o.nom}</dd></div><div><dt>${tx(UI.lieu)}</dt><dd>${tx(p.site||o.lieu)}</dd></div><div><dt>${tx(UI.periode)}</dt><dd>${tx(p.per)}</dd></div><div><dt>${tx(UI.equipe)}</dt><dd>${p.equipe?tx(p.equipe):tx(UI.aRens)}</dd></div><div><dt>${tx(p.outils?UI.outils:UI.encadrant)}</dt><dd>${p.outils||tx(UI.aRens)}</dd></div><div><dt>${tx(UI.avancement)}</dt><dd>${tx(STL[p.st])}${p.st=="encours"?` · ${p.av} %`:""}</dd><div class="bar"><i style="width:${p.av}%"></i></div></div></dl>
-  </div>${p.body?'<div class="hero-draw" id="herodraw"></div>':''}</div></section>
-  <section class="band"><div class="wrap p-grid">
-    <nav class="toc" aria-label="${tx(UI.sommaire)}"><h4>${tx(UI.sommaire)} <span class="toc-pc">0 %</span></h4><div class="toc-l"><i class="toc-bar"></i>${secs.map(([k,n])=>`<a href="#projet-${p.id}" data-sec="${k}">${n}</a>`).join('')}</div></nav>
-    <div class="rep">
-      ${p.body?`${LANG=='en'?`<p class="note" lang="en">${tx(UI.enOnly)}</p>`:''}<p class="note">Première version du rapport, rédigée à partir des documents du projet au 5 décembre 2026. Les passages entre crochets restent à compléter ; l'essai de la V2 sera ajouté après le 7 décembre.</p>${rapportPied()}`:p.illu?ILLU[p.illu][0](p):`<p class="note">${tx(UI.modele)}</p>${tplReport(p)}`}
-      <div class="pn">${prev?`<a href="#projet-${prev.id}">‹ ${tx(prev.titre)}</a>`:"<span></span>"}${next?`<a href="#projet-${next.id}">${tx(next.titre)} ›</a>`:""}</div>
-    </div></div></section></div>`;
+  </div>${p.body?'<div class="hero-draw" id="herodraw"></div>':p.illu&&p.img?`<div class="hero-img"><img src="${p.img}" alt=""></div>`:''}</div></section>
+  <section class="band">${modeBar(p)}<div class="wrap p-grid" id="pgrid">${pGrid(p)}</div></section></div>`;
 }
 /* ---------- menu, réglages ---------- */
 function paintChrome(){
@@ -876,6 +872,143 @@ const ILLU={qualif:[illuQualif,qualifFx],pertes:[illuPertes,pertesFx],metro:[ill
 
 /* fusionné dans illu.js */
 
+/* ---------- modes de lecture : aperçu, essentiel, rapport complet ---------- */
+let MODE=3;try{const s=+localStorage.getItem('mode');if([1,2,3].includes(s))MODE=s;else MODE=1}catch(e){MODE=1}
+const MODES=[[1,["Aperçu","Overview"],["vue d'ensemble","the big picture"]],[2,["L'essentiel","Key points"],["les étapes clés","the main steps"]],[3,["Rapport complet","Full report"],["tous les détails","every detail"]]];
+const hasModes=p=>!!(p.body||p.illu);
+function readMin(html){
+  const t=html.replace(/<(script|style)[\s\S]*?<\/\1>/g,'').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]+>/g,' ');
+  const w=t.split(/\s+/).filter(x=>/[a-zà-ÿ0-9]/i.test(x)).length;
+  const f=(html.match(/class="(fg|chart|sim|rdv|rdm|evo|cad|qz|qc|mt|kpi|cdc-v|ill)[" ]/g)||[]).length;
+  return Math.max(1,Math.round(w/210+f*.2));
+}
+function modeBar(p){
+  if(!hasModes(p))return '';
+  const mins=MODES.map(([m])=>readMin(repHtml(p,m)));
+  return `<div class="wrap"><div class="modes" role="tablist" aria-label="${L('Mode de lecture','Reading mode')}"><span class="md-l">${L('Mode de lecture','Reading mode')}</span>
+  ${MODES.map(([m,n,s],i)=>`<button role="tab" data-mode="${m}" aria-selected="${m==MODE}"><b>${tx(n)}</b><span>≈ ${mins[i]} min · ${tx(s)}</span></button>`).join('')}</div></div>`;
+}
+function repHtml(p,m){
+  if(!hasModes(p)||m==3)return body3(p);
+  if(p.body)return m==1?piedA():piedE();
+  return illuMode(p,m);
+}
+function pGrid(p){
+  const m=hasModes(p)?MODE:3,o=ORG[p.org],sib=P.filter(x=>x.org==p.org),i=sib.indexOf(p),prev=sib[i-1],next=sib[i+1];
+  const html=repHtml(p,m),secs=[...html.matchAll(/<section id="s-([\w-]+)"[^>]*>\s*<h2><span>[^<]*<\/span>([^<]+)<\/h2>/g)].map(x=>[x[1],x[2]]);
+  return `<nav class="toc" aria-label="${tx(UI.sommaire)}"><h4>${tx(UI.sommaire)} <span class="toc-pc">0 %</span></h4><div class="toc-l"><i class="toc-bar"></i>${secs.map(([k,n])=>`<a href="#projet-${p.id}" data-sec="${k}">${n}</a>`).join('')}</div></nav>
+    <div class="rep m${m}">${html}
+      <div class="pn">${prev?`<a href="#projet-${prev.id}">‹ ${tx(prev.titre)}</a>`:"<span></span>"}${next?`<a href="#projet-${next.id}">${tx(next.titre)} ›</a>`:""}</div></div>`;
+}
+function projInit(p){
+  const o=ORG[p.org];
+  if(cadStop){cadStop();cadStop=null}
+  cad(getComputedStyle(document.documentElement).getPropertyValue(o.c.slice(4,-1)).trim()||"#80276C",p.stl);
+  if(p.illu&&ILLU[p.illu])ILLU[p.illu][1]();
+  chartEssai();countUp();ctxIllu();cdcVid();rdm();section();bands();rdv();evo();sim();
+  document.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('s-'+a.dataset.sec).scrollIntoView({behavior:'smooth'})});
+  document.querySelectorAll('.modes [data-mode]').forEach(b=>b.onclick=()=>setMode(p,+b.dataset.mode));
+  tocSpy();
+}
+function setMode(p,m){
+  if(m==MODE)return;MODE=m;try{localStorage.setItem('mode',m)}catch(e){}
+  const bar=document.querySelector('.modes'),g=$('#pgrid');
+  bar.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.mode==m));
+  const top=bar.getBoundingClientRect().top;
+  g.innerHTML=pGrid(p);g.classList.remove('sw');void g.offsetWidth;g.classList.add('sw');
+  pageFx(g);projInit(p);
+  if(top<70)scrollTo({top:bar.getBoundingClientRect().top+scrollY-84,behavior:'instant'});
+}
+
+/* --- pied prothétique : aperçu --- */
+const PIED_KPI=[["23 mm","flèche visée en bout de pied sous 270 N (8° de dorsiflexion)"],["316 N","rupture de la V1 sur banc, au lieu des 1080 N visés"],["27 MPa","contrainte max calculée dans les parois de la V2 sous 1080 N (limite 40)"],["≈ 332 g","masse estimée de la V2, monobloc en PLA"]];
+const kpiH=k=>`<div class="kpi">${k.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
+const chipsH=l=>`<div class="chips">${l.map(t=>`<span>${t}</span>`).join('')}</div>`;
+function piedA(){
+  return `${LANG=='en'?`<p class="note" lang="en">${tx(UI.enOnly)}</p>`:''}
+  <section id="s-a-bref"><h2><span>1</span>En bref</h2>
+    <p class="big">Avec mon binôme Lucas Beaudouin, j'ai conçu un <b>pied prothétique pour un enfant de 27 kg</b>, monobloc et imprimé en 3D en PLA. Une première version a été testée jusqu'à la rupture ; ses résultats ont servi à concevoir une deuxième version, plus solide.</p>
+    ${kpiH(PIED_KPI)}</section>
+  <section id="s-a-besoin"><h2><span>2</span>Le besoin</h2>
+    <figure class="fg flt"><div class="ill" id="ctxill"></div><figcaption>Une même conception, ré-imprimée à chaque étape de la croissance (illustration).</figcaption></figure>
+    <p>Un enfant amputé change de prothèse tous les 6 à 12 mois. Un pied imprimé en 3D, bon marché et rapide à refaire, pourrait suivre sa croissance.</p>
+    <p>Il doit <b>fléchir comme un pied naturel</b> (23 mm sous le poids de l'enfant, 270 N) et <b>résister à quatre fois ce poids</b> (1080 N).</p></section>
+  <section id="s-a-v1"><h2><span>3</span>La V1 : l'essai qui a tout appris</h2>
+    <p>Dimensionnée par la RdM puis simulée sous CATIA, la V1 a été imprimée et testée. Elle se déroule bien comme un pied pendant la marche, mais elle est trop souple et <b>casse à 316 N</b>, exactement à l'endroit prévu par le calcul.</p>
+    <div class="chart" id="chart" role="img" aria-label="Courbe force-déplacement de l'essai de la V1"></div>
+    <figcaption>Essai de la V1 : la force monte jusqu'à la rupture à 316 N (données réelles de la machine).</figcaption>
+    <p>La cause : une pièce imprimée n'est pas pleine. C'est une <b>peau rigide autour d'un cœur dix fois plus souple</b>, que le calcul initial ne voyait pas.</p></section>
+  <section id="s-a-v2"><h2><span>4</span>La V2 : souple, puis rigide</h2>
+    <p>Nous avons recalé le calcul sur cet essai, puis conçu une V2 avec une <b>butée interne</b> : le pied fléchit normalement jusqu'au poids de l'enfant, puis la butée se ferme et l'effort passe en compression. Le calcul donne 23,4 mm sous 270 N et 27 MPa sous 1080 N, pour une limite de 40 MPa.</p>
+    <div class="sim" id="sim"></div>
+    <figcaption>Faites varier la charge : l'avant-pied fléchit, puis la butée se ferme vers 282 N (modèle calé sur l'essai de la V1).</figcaption>
+    <p class="todo-l">La V2 est imprimée. Son essai sur banc a lieu la semaine du 7 décembre, la soutenance le 10 décembre.</p></section>
+  <section id="s-a-retenir" style="border:0"><h2><span>5</span>Ce que j'en retiens</h2>
+    <p>Une pièce imprimée ne se calcule pas comme une pièce pleine, et c'est l'essai qui rend un modèle crédible.</p>
+    ${chipsH(["RdM des poutres courbes","CAO CATIA","Éléments finis (CATIA, Abaqus)","Essais mécaniques","Impression 3D FDM","Travail en binôme"])}</section>`;
+}
+/* --- pied prothétique : l'essentiel --- */
+const PIED_PH=[["Veille et analyse fonctionnelle","18 brevets, pieuvre et tri croisé","sept. → oct.",1],["Pré-dimensionnement et matériau","Poutre courbe, PLA confirmé avec EduPack","oct.",1],["CAO et simulation de la V1","3DEXPERIENCE CATIA, soutenance Bloc 1","16 oct.",1],["Impression et essais de la V1","Marche, flexion jusqu'à rupture, contrôle MMT","nov.",1],["Conception de la V2","Modèle recalé, butée interne, 7 variantes","24 nov. → 2 déc.",1],["Simulations et impression de la V2","Éléments finis 2D, 3D et Abaqus","2 → 5 déc.",1],["Essai de la V2 et soutenance Bloc 2","Banc de flexion, soutenance le 10 décembre","7 → 10 déc.",0]];
+function piedE(){
+  return `${LANG=='en'?`<p class="note" lang="en">${tx(UI.enOnly)}</p>`:''}
+  <section id="s-bref"><h2><span>1</span>En bref</h2>
+    <p>Avec mon binôme Lucas Beaudouin, j'ai conçu un pied prothétique pour enfant, <b>monobloc, imprimé en 3D en PLA</b>. La V1 a été dimensionnée, simulée, imprimée puis testée : elle reproduisait bien la marche, mais elle était trop souple et a cassé à 316 N. Ces essais nous ont permis de recaler le calcul, puis de concevoir une V2 à <b>raideur progressive</b> grâce à une butée interne.</p>
+    <p><b>Mon rôle :</b> veille brevets, analyse fonctionnelle et cahier des charges, CAO et simulation de la V1, simulation Abaqus de la V2.</p>
+    ${kpiH(PIED_KPI)}</section>
+  <section id="s-contexte"><h2><span>2</span>Besoin et cahier des charges</h2>
+    <p>Un enfant amputé change de prothèse tous les 6 à 12 mois. Les pieds du commerce, en carbone, sont coûteux pour un tel rythme ; l'impression 3D permettrait de refaire un pied à chaque pointure. Le cahier des charges fixe l'encombrement d'une pointure 35 et deux critères mécaniques : une <b>raideur</b> proche d'un pied d'enfant, et une <b>résistance</b> à quatre fois son poids.</p>
+    <div class="cdc-v" id="cdcv"><figure class="fg"><video src="vid/Sous_contrainte.mp4" muted playsinline loop preload="metadata" poster="img/sc-poster.jpg" controls></video><figcaption>Vidéo de présentation de la V1, générée par IA : les exigences apparaissent au fil du chargement.</figcaption></figure>
+    <div class="cdc-k">${[[0,"220 × 110 × 45 mm","Encombrement d'un pied de pointure 35"],[4.2,"270 N","Poids de l'enfant (27 kg)"],[7.4,"23 mm","Flèche visée sous 270 N, soit 8° de dorsiflexion"],[9.6,"1080 N","4 × le poids, sans rupture"]].map(([t,a,b])=>`<button data-t="${t}"><b>${a}</b><span>${b}</span></button>`).join('')}</div></div></section>
+  <section id="s-demarche"><h2><span>3</span>Démarche</h2>
+    <ol class="phases">${PIED_PH.map(([a,b,c,d])=>`<li class="${d?"done":""}"><div><b>${a}</b><span>${b}</span></div><span class="when">${c}${d?"":" · à venir"}</span></li>`).join('')}</ol></section>
+  <section id="s-v1"><h2><span>4</span>Conception de la V1</h2>
+    <p>Le pied est d'abord modélisé comme une <b>poutre courbe encastrée</b> à la cheville, chargée à la pointe. Le calcul donne une épaisseur de 20,7 mm pour obtenir 23 mm de flèche, et 72,3 MPa sous 1080 N, sous la limite admissible.</p>
+    <figure class="fg"><div class="ill" id="rdm"></div><figcaption>Le modèle RdM : poutre courbe chargée à 20° à la pointe. Déformée animée (cliquer pour rejouer).</figcaption></figure>
+    <p>La CAO reprend ce modèle en profil en C. La simulation sous 3DEXPERIENCE donne 23 mm de flèche sous 270 N et 85,6 MPa de Von Mises sous 1080 N, dans l'arc.</p>
+    ${fig('img/v1-mises.jpg','Simulation V1 : contrainte de Von Mises sous 1080 N, maximum dans l\'arc','wide')}</section>
+  <section id="s-essais"><h2><span>5</span>Essais de la V1</h2>
+    <p><b>Marche :</b> chargé sous 30 kg et déroulé sur une plateforme de force, le pied passe de −6° à +9° et restitue environ 83 % de l'énergie, comme un pied prothétique.</p>
+    <figure class="fg"><video src="vid/rollover-v1.mp4" controls muted playsinline preload="metadata" poster="img/rollover-poster.jpg" autoplay loop></video><figcaption>Essai roll-over de la V1 : déroulé talon → pointe sous 30 kg</figcaption></figure>
+    <p><b>Flexion :</b> sur une machine Instron, la V1 se révèle environ 40 % trop souple et casse à 316 N au lieu de 1080 N.</p>
+    <div class="chart" id="chart" role="img" aria-label="Courbe force-déplacement de l'essai de la V1"></div>
+    <figcaption>Essai de la V1 : force en fonction du déplacement (données brutes). Rupture à 316 N.</figcaption>
+    <p>Elle a cassé là où le calcul plaçait la zone critique, au bas de l'arc, mais à un tiers de la charge. La raison : imprimée avec 20 % de remplissage, la pièce est une <b>peau de 4 mm autour d'un cœur peu rigide</b>, qui transmet mal les efforts.</p></section>
+  <section id="s-v2"><h2><span>6</span>Conception de la V2</h2>
+    <p>Un modèle éléments finis 2D « parois + cœur », calé sur l'essai, est devenu notre outil de conception. Il montre qu'à raideur constante, aucune forme ne tient dans l'encombrement : il faut un pied <b>souple jusqu'au poids de l'enfant, puis beaucoup plus raide</b>. D'où un poteau de butée interne qui se ferme vers 282 N.</p>
+    <div class="sim" id="sim"></div>
+    <figcaption>Déformée schématique selon la charge : l'avant-pied tourne autour de l'arc jusqu'à fermer la butée.</figcaption>
+    <p>Après sept variantes calculées, la V2 retenue a un arc d'épaisseur variable, une lame plantaire et la butée. Calcul : <b>23,4 mm sous 270 N et 27 MPa sous 1080 N</b> (limite 40 MPa), confirmé par la simulation Abaqus.</p>
+    <div class="cad" id="cad"><div class="load">Chargement de la visionneuse 3D…</div></div>
+    <figcaption>Modèles CAO réels de la V1 et de la V2. Glisser pour tourner, molette ou pincer pour zoomer.</figcaption></section>
+  <section id="s-bilan"><h2><span>7</span>Bilan</h2>
+    <p>La V2 est imprimée ; son essai sur banc a lieu la semaine du 7 décembre. Le graphique pose le rendez-vous : la courbe mesurée de la V1, la prédiction de la V2 et la place où viendra s'inscrire sa mesure.</p>
+    <div class="rdv" id="rdv"></div>
+    <p>Limites connues : fatigue non traitée, modules matériau calés sur un seul essai, sensibilité au sable dans la fente.</p></section>
+  <section id="s-retenir" style="border:0"><h2><span>8</span>Ce que j'en retiens</h2>
+    <p>Une pièce imprimée ne se calcule pas comme une pièce pleine, et c'est l'essai qui rend un modèle crédible : la V1 a cassé au bon endroit mais à un tiers de la charge prévue, et c'est en recalant le calcul sur cet essai que la V2 a pu être conçue.</p>
+    ${chipsH(["Analyse fonctionnelle","RdM des poutres courbes","CAO 3DEXPERIENCE CATIA","Éléments finis (CATIA, Abaqus)","Essais mécaniques (Instron)","Analyse de marche (MATLAB)","Impression 3D FDM","Travail en binôme"])}</section>`;
+}
+
+/* --- cas illustratifs Lactalis : aperçu et essentiel --- */
+const ILLU_A={
+ qualif:{t:"Ce qui a été vérifié",i:"À la mise en route d'un nouveau stockage de matière liquide qui alimente plusieurs ateliers, j'ai vérifié avec les automaticiens que chaque fonction de l'installation était conforme, en m'appuyant sur les documents internes de l'entreprise.",
+  pts:["<b>Mon rôle :</b> suivre chaque fonction au moment où la production l'utilise, et justifier sa conformité.","<b>Résultat :</b> chaque fonction suivie justifiée conforme, ou corrigée puis vérifiée à nouveau.","<b>Ce que j'ai appris :</b> m'organiser face à des fonctions nombreuses et longues, et m'adapter au rythme de la production."]},
+ pertes:{t:"Où part la matière",i:"Sur un stockage de matière liquide avant expédition vers le process, j'ai mesuré les pertes par cause, ciblé les trois principales et mis en place des actions avec l'équipe.",kpi:1,
+  pts:["<b>Actions :</b> vidange vérifiée avant chaque rinçage, séquences d'automate corrigées, réglages de référence affichés au poste.","<b>Résultat :</b> 5 % de pertes en moins sur le service, sans investissement.","<b>Ce que j'ai appris :</b> mesurer avant d'agir, et associer les opérateurs dès les relevés."]},
+ metro:{t:"Contrôler une mesure de température",i:"Pendant mon stage au laboratoire d'une usine de yaourts, j'ai contrôlé les thermomètres des frigos et des chambres froides avec un thermomètre de référence, puis participé aux analyses bactériologiques et chimiques.",
+  pts:["<b>Contrôles :</b> chaque thermomètre comparé à la référence aux températures de conservation ; un appareil hors tolérance remplacé.","<b>Laboratoire :</b> ferments, levures et moisissures, pH, acidité, matière grasse, extrait sec.","<b>Ce que j'ai appris :</b> un résultat n'a de valeur que si l'instrument qui l'a produit a été vérifié."]}};
+function illuMode(p,m){
+  const tp=document.createElement('template');tp.innerHTML=ILLU[p.illu][0](p);
+  const note=[...tp.content.querySelectorAll(':scope>p.note')].map(n=>n.outerHTML).join('');
+  const sec=id=>tp.content.querySelector('#'+id);
+  const num=(el,n,t)=>{const h=el.querySelector('h2');h.innerHTML=`<span>${n}</span>${t||h.lastChild.textContent}`;return el.outerHTML};
+  if(m==2){let n=0;return note+['s-resume','s-contexte','s-conception','s-resultats','s-bilan'].map(id=>sec(id)).filter(Boolean).map((el,i,a)=>{if(i==a.length-1)el.style.border='0';return num(el,++n)}).join('')}
+  const A=ILLU_A[p.illu],k=sec('s-resume')?.querySelector('.kpi'),v=sec('s-conception');
+  return `${note}<section id="s-a-bref"><h2><span>1</span>En bref</h2><p class="big">${A.i}</p>${A.kpi&&k?k.outerHTML:''}</section>
+    ${num(v,2,A.t)}
+    <section id="s-a-retenir" style="border:0"><h2><span>3</span>À retenir</h2><ul class="lst">${A.pts.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
+}
+
 /* ---------- routage ---------- */
 let page='';
 function route(){
@@ -890,7 +1023,7 @@ function route(){
   if(want!=page){if(cadStop){cadStop();cadStop=null}
     v.innerHTML=p?projet(p):ok?orgPage(ok):want=='contact'?contact():want=='parcours'?parcours():home();page=want;if(!anchor)scrollTo(0,0);
     pageFx(v);
-    if(p){const o=ORG[p.org];cad(getComputedStyle(document.documentElement).getPropertyValue(o.c.slice(4,-1)).trim()||"#80276C",p.stl);if(p.illu)ILLU[p.illu][1]();if(p.body){chartEssai();heroDraw();countUp();ctxIllu();cdcVid();rdm();section();bands();rdv();evo();sim()}}
+    if(p){heroDraw();projInit(p)}
     const fs=v.querySelector('.fr-scroll'),td=v.querySelector('.now');if(fs&&td&&fs.scrollWidth>fs.clientWidth)fs.scrollLeft=td.offsetLeft-fs.clientWidth/2;
     v.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('s-'+a.dataset.sec).scrollIntoView({behavior:'smooth'})});
     tocSpy();
