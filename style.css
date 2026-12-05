@@ -592,6 +592,9 @@ tr.hl td{background:color-mix(in srgb,var(--acc-t) 10%,transparent)}
 .o-cart>div:last-child{border-right:0}
 @media(min-width:901px){.o-hero .wrap:has(.o-cart3){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
 @media(max-width:520px){.o-cart3>div{padding:10px 10px}.o-cart3 dd{font-size:15px;line-height:1.3}.o-cart3 dt{font-size:12px}}
+@media(max-width:520px){.o-cart3 .x3 dd{white-space:nowrap;font-size:14px}}
+@media(max-width:520px){.o-cart3{grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.25fr)}.o-cart3 .x3 dd{font-size:13.5px}}
+@media(max-width:520px){.o-cart3>div{padding:10px 8px}.o-cart3 dd{font-size:14px}}
 
 .menu .dd>button.on{color:var(--ink);background:var(--panel)}
 
