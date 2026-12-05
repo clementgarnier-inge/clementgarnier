@@ -17,7 +17,7 @@ const ORG={
    appris:[["Conception mécanique et CAO (CATIA V6)","Mechanical design and CAD (CATIA V6)"],["Résistance des matériaux, éléments finis","Strength of materials, finite elements"],["Choix des matériaux et des procédés","Material and process selection"],["Essais, métrologie, analyse de données","Testing, metrology, data analysis"]],
    c:"var(--ensam)",t:"var(--ensam-t)",c2:"var(--gold)",disp:'"Zilla Slab",Georgia,serif',anim:"gears",charte:1},
  ats:{type:"ecole",ordre:2,nom:"CPGE ATS",court:"Prépa ATS",logo:"img/logo-fld.png",lieu:["Lannion (22)","Lannion, France"],per:"2025 → 2026",a:2025.67,b:2026.5,
-   dip:["Classe préparatoire Adaptation Technicien Supérieur","Preparatory class for engineering schools (ATS track)"],x3:{k:["Enseignants","Teachers"],v:["Mme Zimmermann<br>Mme West<br>Mme Le Boulch<br>M. Madec<br>M. Guele","Mrs Zimmermann<br>Mrs West<br>Mrs Le Boulch<br>Mr Madec<br>Mr Guele"]},
+   dip:["Classe préparatoire Adaptation Technicien Supérieur","Preparatory class for engineering schools (ATS track)"],x3:{k:["Spécialisation","Specialisation"],v:["Génie industriel","Industrial engineering"]},
    desc:["Une année intensive pour passer d'un parcours technique (BUT) aux concours des écoles d'ingénieurs.","One intensive year to move from a technical degree (BUT) to the engineering school entrance exams."],
    appris:[["Mathématiques","Mathematics"],["Génie mécanique","Mechanical engineering"],["Génie électrique","Electrical engineering"],["Physique","Physics"],["Anglais","English"]],
    c:"var(--ats)",t:"var(--ats-t)",c2:"#f2c14e",disp:'"Space Grotesk",sans-serif',anim:"waves"},
